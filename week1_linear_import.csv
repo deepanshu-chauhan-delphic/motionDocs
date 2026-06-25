@@ -1,0 +1,140 @@
+Title,Description,Estimate,Labels,Assignee-role,Dependencies
+RN-101 — Project scaffold (Day 1),"Day 1 · Screens: 0 finalized (nav shell only).
+Context: Foundation for the whole app. WorldContext is critical — every screen renders against the currently selected world_run (PRD §3.3, up to 3-5 isolated worlds).
+Refs: PRD §3.3, §3.4; TECH_STACK Client; SCREEN_INVENTORY.md nav architecture.
+Deliverables: Expo managed project; root stack + gameplay tab navigator skeleton; folder structure (screens/components/api/context/theme/config); WorldContext (activeWorldRunId + switch handler); TS strict; placeholder routes for auth/onboarding/gameplay stacks.
+Acceptance:
+- expo start boots on iOS+Android, no red screen.
+- Placeholder tab navigation works.
+- WorldContext provides/updates activeWorldRunId (logged on switch).
+- Folder structure documented in README.
+- Screen ID naming convention agreed (AUTH-/ONB-/GAME-/PROG- prefixes).",5,"Week 1, frontend, day-1",React Native Dev,none
+RN-102 — Theme + Onboarding + World Switcher (Day 2),"Day 2 · Screens: 14 navigable (EOD Day 2 checkpoint).
+Screen IDs: AUTH-01, AUTH-02, AUTH-03; ONB-01…07; CHAR-01, CHAR-02, CHAR-04; HOME-01 (Your Worlds switcher). Skip: AUTH-04/05/06, CHAR-03 separate, HOME-02…05.
+Context: Theme from mock world_config (PRD §3.4). Full PRD §4.1 onboarding. Auth = mock UI only (live OAuth RN-201 Week 2).
+Refs: PRD §4.1, §2, §6.1. C3: relationship vibes data-driven (4 vs 5).
+Deliverables: Theme provider; Tier A screens above with mock data; AUTH-03 mock tap-through; HOME-01 lists 2+ mock world runs.
+Acceptance:
+- EOD Day 2: 14 pre-gameplay screens navigable in sequence.
+- world_config swap re-themes all onboarding screens.
+- §4.1 steps reachable; self form captures name/handle/avatar.
+- Relationship vibes from config array (not hardcoded).
+- World Switcher sets activeWorldRunId and enters gameplay stack.",8,"Week 1, frontend, day-2",React Native Dev,RN-101
+RN-103 — Gameplay + progression stubs + bottom nav (Day 3 milestone),"Day 3 · Screens: +16 → 30 cumulative navigable (demo-ready + RN-103 checkpoint).
+Tier A (+8 gameplay): GAME-01, GAME-03, GAME-05, GAME-06, GAME-07, GAME-08, GAME-09, GAME-11 + bottom nav (Feed · Messages · Progress · Notifications · Profile).
+Tier B (+8 stubs): GAME-02, GAME-04, GAME-10; PROG-01…05 (Progress tab sub-routes OK).
+Demo walkthrough (Tier A): AUTH → ONB/CHAR → GAME-01 → GAME-05/06 → GAME-03 → GAME-07/08 → GAME-09 → GAME-11.
+Overlays (basic mock OK): post summary toast, energy+day header, scandal/crisis badges.
+Refs: PRD §5.1-5.9; DELIVERY_PLAN Week 1 screen plan; screen_inventory_validation.md.
+Acceptance:
+- DAY-3 CHECKPOINT: 30 screens navigable on mock data (14 Day 2 + 16 Day 3).
+- Demo script runs end-to-end on Tier A path without dead ends.
+- Every PRD §5 surface reachable (PROG-04 Fallout, PROG-05 Calendar = Tier B OK).
+- Decision Event full-screen modal over feed; back nav correct both OSes.
+- Both mock worlds enter gameplay with distinct world_config theme.",8,"Week 1, frontend, day-3, milestone",React Native Dev,"RN-101, RN-102"
+RN-104 — Reusable component library (Day 4),"Day 4 · Screens: no new IDs — polish existing Tier A gameplay (GAME-01, GAME-03, GAME-04).
+Context: Upgrades Day-3 basic compose/toast to PRD fidelity. Shared primitives for both worlds.
+Refs: PRD §5.1, §5.5, §7.
+Deliverables: Feed card (engagement, pinned/live); NPC card; relationship bars (4 dims + deltas); coin/XP/level header; compose (free text + chips + Give me ideas); post summary toast (XP, follower delta, stat, flavor).
+Acceptance:
+- Components in gallery screen from typed props.
+- GAME-01, GAME-03, GAME-04 use shared components.
+- Relationship bars show 4 PRD dimensions with deltas.
+- Engagement numbers format to millions (e.g. 1.2M).
+- Give me ideas surfaces additional suggestions.",6,"Week 1, frontend, day-4",React Native Dev,RN-103
+RN-105 — Responsive pass + typed API client (Day 5),"Day 5 · Screens: responsive QA on all 30 Day-3 screens; no new inventory screens.
+Context: Cross-device consistency (PRD Phase 5). Typed API client for Week 2 wiring.
+Refs: PRD §12 Phase 5; TECH_STACK REST. Contracts from BE-105.
+Deliverables: Layout audit all 30 screens iOS+Android; typed API client (base URL, auth header, stubs matching BE-105).
+Acceptance:
+- No clipped layouts small+large devices, both OSes, all 30 screens.
+- API client compiles against BE-105 types; one mock call round-trips.
+- Demo walkthrough re-run on one iOS + one Android device passes.",5,"Week 1, frontend, day-5",React Native Dev,"RN-102, RN-103, RN-104, BE-105"
+BE-101 — Repo + hosting config (Day 1),"BLOCKED on C2 (AWS EC2 vs Railway/Render). PRD §10: Railway/Render + optional Supabase.
+Refs: PRD §10, §11; TECH_STACK.
+Deliverables: Node+Express+TS repo; Docker Compose Postgres; hosting config; .env.example (no secrets).
+Acceptance:
+- docker compose up brings Postgres + API locally.
+- Hosting target recorded in TECH_STACK.
+- .env.example complete; .gitignore excludes .env.",4,"Week 1, backend, day-1, blocked",Backend Dev,PM resolves C2
+BE-102 — Core schema draft (Day 2),"Context: world_runs = PRD §3.3 parallel worlds; world_templates = §3.4 componentized worlds.
+Refs: PRD §3.3, §3.4, §6.1, §10.
+Deliverables: users, world_templates, world_runs, npcs, npc_personas — circulate to GE-105.
+Acceptance:
+- world_runs keys all game-state rows.
+- world_templates reusable; world_runs references template.
+- Migration clean on fresh DB.",5,"Week 1, backend, day-2",Backend Dev,BE-101
+BE-103 — Gameplay schema draft + indexes (Day 3),"Context: Engine tables — relationships, story, scandals, events, skills, moderation, notifications, milestones.
+Refs: PRD §3.2, §5.2, §5.4, §5.6, §3.5.
+Deliverables: relationships (4 dims 0-100), story_arcs, story_beats, scandals, decision_events, decision_choices, outcome_templates, skill_progress, moderation_logs, notifications, milestones; FK indexes.
+Acceptance:
+- relationships per (player, npc, world_run).
+- All FKs indexed; EXPLAIN shows index use.
+- Outcome branching supported.",6,"Week 1, backend, day-3",Backend Dev,BE-102
+BE-104 — Schema finalize + seeding pipeline (Day 4),"Depends on GE-105 mid-Day-4 feedback (not end of day) or BE-105 slips.
+Refs: PRD §3.4, §6.1; GE-105 notes.
+Deliverables: Architect feedback incorporated; schema frozen Week 2; seeding config format + loader scaffold.
+Acceptance:
+- Validation comments addressed or deferred with reason.
+- Sample world config loads World 1 NPCs/personas.
+- Schema frozen; later changes via migration.",5,"Week 1, backend, day-4",Backend Dev,"BE-103, GE-105"
+BE-105 — Auth + API scaffolding + Architecture Doc (Day 5),"Context: Unblocks RN-105 + Week 2 RN-201. Phase 1 Architecture Doc deliverable.
+Refs: PRD §10 (Email + Google OAuth); §12 Phase 1.
+Deliverables: Email/password + Google OAuth; Auth/User/World endpoint scaffolds + typed contracts; Architecture Doc (Day-2 meeting + Day-4 schema sign-off).
+Acceptance:
+- Sign-up, login, Google OAuth round-trip; JWT/session issued.
+- Endpoint contracts published for RN-105.
+- Architecture Doc covers schema, API, engine boundaries, Backend-absorbs-engine (Resolution #2).",8,"Week 1, backend, day-5",Backend Dev,"BE-101, BE-104"
+GE-101 — Relationship System spec (Day 1),"SPEC, no code · 3h. Day-1 fill-in tables: docs/game_engine_architect_brief.md §3.
+C3: PRD §4.1 = 4 vibes; Spicy gated on client confirmation.
+Deliverables: Vibe→starting-score (4 dims); action-delta table; badge thresholds.
+Acceptance:
+- Resolved vibe count maps to 4 PRD dimensions.
+- Every action type has delta rule.
+- Badge thresholds implementable by BE-202.",2,"Week 1, game-engine, day-1, spec",Game Engine Architect,none
+GE-102 — XP & Skill Progression spec (Day 2),"SPEC, no code · 3h. Day-2 Part A: docs/game_engine_architect_brief.md §4.
+Deliverables: XP per action; level curve (no cap); skill costs/tiers; milestone criteria format. Per-world config keys.
+Acceptance:
+- XP/level/skill as config, not constants.
+- Milestone criteria machine-checkable.",2,"Week 1, game-engine, day-2, spec",Game Engine Architect,none
+GE-103 — Engine-AI Integration Contract (Day 2 joint with AI-102),"SPEC, no code · 2h. Must be WRITTEN and co-signed. Part B: game_engine_architect_brief.md §4.
+Deliverables: Decision Event grading; delta ownership; NPC context fields; moderation scope; C5 ownership or descope.
+Acceptance:
+- Both architects sign; circulated to Backend.
+- No field owned twice.
+- C5 PRD-bound or descoped.",2,"Week 1, game-engine, day-2, spec",Game Engine Architect,none
+GE-104 — Scandal Lifecycle + Decision outcomes (Day 3),"SPEC, no code · 4h.
+Deliverables: Five-phase thresholds; two-lane split; fizzle conditions; choice→outcome mapping (GE-103).
+Acceptance:
+- Phase entry/exit thresholds explicit.
+- Each Decision Event choice → distinct outcome.",3,"Week 1, game-engine, day-3, spec",Game Engine Architect,GE-103
+GE-105 — Drama DNA + schema validation (Day 4),"SPEC, no code · 3h. Drama DNA = C5 propose-only. Deliver mid-Day-4 (gates BE-104).
+Deliverables: Drama DNA presets (pending C5); validation pass relationships/scandals/skill_progress/outcome_templates.
+Acceptance:
+- Notes returned to BE-104.
+- Schema gaps blocking BE-2xx identified now.
+- Drama DNA flagged vs C5.",2,"Week 1, game-engine, day-4, spec",Game Engine Architect,"BE-102, BE-103"
+GE-106 — Final sign-off + specs handoff (Day 5),"SPEC, no code · 3h. Backend implements Weeks 2-4 from this doc (~2h reserve only).
+Deliverables: Consolidated handoff (relationship, XP/skill, scandal, outcomes, drama DNA); sign-off call.
+Acceptance:
+- Backend confirms implementable without extra architect time.
+- Handoff versioned and linked from Architecture Doc.",2,"Week 1, game-engine, day-5, spec",Game Engine Architect,"GE-101, GE-102, GE-103, GE-104, GE-105"
+AI-101 — Provider eval + account setup (Day 1),"BLOCKED on C1 (OpenRouter vs OpenAI). PRD §10 = OpenAI.
+Deliverables: Provider eval; account setup; model + cost baseline.
+Acceptance:
+- Provider recorded in TECH_STACK.
+- Test completion call succeeds.",2,"Week 1, ai, day-1, blocked",AI Architect,PM resolves C1
+AI-102 — Joint meeting with GE Architect (Day 2 paired with GE-103),"2h · Same session as GE-103.
+Deliverables: AI-side Integration Contract acceptance.
+Acceptance:
+- AI Architect co-signs GE-103.",2,"Week 1, ai, day-2, spec",AI Architect,none
+AI-103 — Persona schema + draft personas World 1+2 (Day 3),"5h · Persona consistency PRD §3.2; voices PRD §5.3.
+Deliverables: Persona schema; first-draft personas for World 1 + World 2 key NPCs.
+Acceptance:
+- Schema maps to npc_personas (BE-102).
+- Distinct voice per key NPC both worlds.",4,"Week 1, ai, day-3",AI Architect,AI-102
+AI-104 — Moderation contract + prompt architecture (Day 4-5),"4h · All AI content moderated before display PRD §3.5.
+Deliverables: Two-step moderation gate; prompt architecture doc; LLM integration plan for Backend.
+Acceptance:
+- Covers PRD §3.5 blacklist + store policies + celebrity-name handling.
+- Concrete enough for BE-207.",3,"Week 1, ai, day-4",AI Architect,"AI-102, AI-103"
